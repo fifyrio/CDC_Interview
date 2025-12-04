@@ -17,7 +17,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let view = UIHostingController(rootView: cryptoListView)
         view.title = "Price List"
         
-        let setting = SettingViewController(rootView: SettingView(viewModel: .init()))
+        let setting = SettingViewController(rootView: SettingsView(viewModel: .init()))
         setting.title = "Settings"
         
         tabViewController.viewControllers = [

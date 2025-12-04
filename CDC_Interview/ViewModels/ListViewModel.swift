@@ -1,69 +1,12 @@
-import SwiftUI
+//
+//  ListViewModel.swift
+//  CDC_Interview
+//
+//  Created by 吴伟 on 12/4/25.
+//
+
+import Foundation
 import Combine
-
-
-// MARK: - List View
-
-struct CryptoListView: View {
-    @StateObject private var viewModel: ListViewModel
-    @StateObject private var router: CryptoRouter
-
-    init(viewModel: ListViewModel? = nil, router: CryptoRouter? = nil) {
-        let dependency = Dependency.shared
-        _viewModel = StateObject(wrappedValue: viewModel ?? ListViewModel())
-        _router = StateObject(wrappedValue: router ?? dependency.resolve(CryptoRouter.self) ?? CryptoRouter())
-    }
-
-    var body: some View {
-        NavigationStack(path: $router.path) {
-            VStack {
-                TextField("Search for a token", text: $viewModel.searchText)
-                    .padding(8)
-                List(viewModel.displayItems, id: \.id) { priceItem in
-                    Button {
-                        viewModel.didSelectItem(priceItem)
-                    } label: {
-                        ItemView(priceItem: priceItem)
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .navigationDestination(for: CryptoRoute.self) { route in
-                router.destination(for: route)
-            }
-            .task {
-                await viewModel.fetchItems()
-            }
-        }
-        .environmentObject(router)
-    }
-}
-
-struct ItemView: View {
-    private let formatter = CryptoFormatter.shared
-    let priceItem: any PriceItemViewModel
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(priceItem.name)
-                .font(.headline)
-            Text(formattedPrice)
-                .font(.subheadline)
-                .foregroundColor(.secondary)
-        }
-    }
-
-    private var formattedPrice: String {
-        let usdFormatted = formatter.format(value: priceItem.usdPrice, decimalPlaces: 2)
-
-        if let eur = priceItem.eurPrice {
-            let eurFormatted = formatter.format(value: eur, decimalPlaces: 2)
-            return "USD: \(usdFormatted) EUR: \(eurFormatted)"
-        }
-
-        return "Price: \(usdFormatted)"
-    }
-}
 
 @MainActor
 class ListViewModel: ObservableObject {
@@ -146,8 +89,4 @@ class ListViewModel: ObservableObject {
         let supportEUR = featureFlagProvider.getValue(flag: .supportEUR)
         return CryptoDetailViewModel(from: item, supportEUR: supportEUR)
     }
-}
-
-#Preview {
-    CryptoListView()
 }

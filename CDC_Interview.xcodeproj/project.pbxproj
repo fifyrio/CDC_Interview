@@ -19,18 +19,35 @@
 		1F9670292C91AE12004DB8FD /* usdPrices.json in Resources */ = {isa = PBXBuildFile; fileRef = 1F9670272C91A919004DB8FD /* usdPrices.json */; };
 		1F96702D2C92C073004DB8FD /* Dependency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F96702C2C92C073004DB8FD /* Dependency.swift */; };
 		1F9670332C92C0C3004DB8FD /* AllPriceUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9670322C92C0C3004DB8FD /* AllPriceUseCase.swift */; };
-		1F9670352C92C966004DB8FD /* SettingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9670342C92C965004DB8FD /* SettingViewController.swift */; };
 		1F9670392C931DC1004DB8FD /* USDPriceUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9670382C931DC0004DB8FD /* USDPriceUseCase.swift */; };
 		1F96703B2C931FD3004DB8FD /* FeatureFlagProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F96703A2C931FD3004DB8FD /* FeatureFlagProvider.swift */; };
 		1F96703C2C932731004DB8FD /* allPrices.json in Resources */ = {isa = PBXBuildFile; fileRef = 1F9670372C931B8A004DB8FD /* allPrices.json */; };
 		1FBEC5A32C940DE300732A9C /* CDC_InterviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBEC5A22C940DE300732A9C /* CDC_InterviewTests.swift */; };
 		1FBEC5AA2C940E4400732A9C /* RxTest in Frameworks */ = {isa = PBXBuildFile; productRef = 1FBEC5A92C940E4400732A9C /* RxTest */; };
-		4B1F48FC2CEDD3F200B7119E /* SwiftUIListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1F48FB2CEDD3EC00B7119E /* SwiftUIListViewController.swift */; };
 		4B31FB7D2CE5E7A70007EF72 /* fetchFailure.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B31FB7C2CE5E79A0007EF72 /* fetchFailure.json */; };
 		4B9CB95B2CEB26F700279940 /* NumberFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9CB95A2CEB26F300279940 /* NumberFormatter.swift */; };
 		4EC23A162EE1BF1B00B85136 /* CryptoRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A152EE1BF1B00B85136 /* CryptoRouter.swift */; };
-		4EC23A182EE1BF8700B85136 /* CryptoDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A172EE1BF8700B85136 /* CryptoDetailViewModel.swift */; };
-		4EC23A1A2EE1BFA200B85136 /* CryptoDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A192EE1BFA200B85136 /* CryptoDetailView.swift */; };
+		4EC23A452EE1CA9C00B85136 /* CryptoDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A412EE1CA9C00B85136 /* CryptoDetailViewModel.swift */; };
+		4EC23A462EE1CA9C00B85136 /* ListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A422EE1CA9C00B85136 /* ListViewModel.swift */; };
+		4EC23A472EE1CA9C00B85136 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A432EE1CA9C00B85136 /* SettingsViewModel.swift */; };
+		4EC23A602EE1CCCF00B85136 /* CryptoDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A582EE1CCCF00B85136 /* CryptoDetailView.swift */; };
+		4EC23A612EE1CCCF00B85136 /* CryptoListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A5A2EE1CCCF00B85136 /* CryptoListItemView.swift */; };
+		4EC23A622EE1CCCF00B85136 /* CryptoListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A5B2EE1CCCF00B85136 /* CryptoListView.swift */; };
+		4EC23A632EE1CCCF00B85136 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A5D2EE1CCCF00B85136 /* SettingsView.swift */; };
+		4EC23A642EE1CCCF00B85136 /* CryptoDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A582EE1CCCF00B85136 /* CryptoDetailView.swift */; };
+		4EC23A652EE1CCCF00B85136 /* CryptoListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A5A2EE1CCCF00B85136 /* CryptoListItemView.swift */; };
+		4EC23A662EE1CCCF00B85136 /* CryptoListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A5B2EE1CCCF00B85136 /* CryptoListView.swift */; };
+		4EC23A672EE1CCCF00B85136 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A5D2EE1CCCF00B85136 /* SettingsView.swift */; };
+		4EC23A682EE1CE8500B85136 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A432EE1CA9C00B85136 /* SettingsViewModel.swift */; };
+		4EC23A692EE1CE8B00B85136 /* ListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A422EE1CA9C00B85136 /* ListViewModel.swift */; };
+		4EC23A6A2EE1CE9000B85136 /* CryptoDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A412EE1CA9C00B85136 /* CryptoDetailViewModel.swift */; };
+		4EC23A6B2EE1CFC300B85136 /* FeatureFlagProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F96703A2C931FD3004DB8FD /* FeatureFlagProvider.swift */; };
+		4EC23A6C2EE1CFC800B85136 /* Dependency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F96702C2C92C073004DB8FD /* Dependency.swift */; };
+		4EC23A6D2EE1D09B00B85136 /* CryptoRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A152EE1BF1B00B85136 /* CryptoRouter.swift */; };
+		4EC23A6E2EE1D0C100B85136 /* USDPriceUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9670382C931DC0004DB8FD /* USDPriceUseCase.swift */; };
+		4EC23A6F2EE1D0C600B85136 /* AllPriceUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9670322C92C0C3004DB8FD /* AllPriceUseCase.swift */; };
+		4EC23A702EE1D0CD00B85136 /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F96701D2C91A806004DB8FD /* Model.swift */; };
+		4EC23A712EE1D0D300B85136 /* NumberFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9CB95A2CEB26F300279940 /* NumberFormatter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,19 +72,22 @@
 		1F9670272C91A919004DB8FD /* usdPrices.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = usdPrices.json; sourceTree = "<group>"; };
 		1F96702C2C92C073004DB8FD /* Dependency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dependency.swift; sourceTree = "<group>"; };
 		1F9670322C92C0C3004DB8FD /* AllPriceUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllPriceUseCase.swift; sourceTree = "<group>"; };
-		1F9670342C92C965004DB8FD /* SettingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingViewController.swift; sourceTree = "<group>"; };
 		1F9670362C931640004DB8FD /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		1F9670372C931B8A004DB8FD /* allPrices.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = allPrices.json; sourceTree = "<group>"; };
 		1F9670382C931DC0004DB8FD /* USDPriceUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USDPriceUseCase.swift; sourceTree = "<group>"; };
 		1F96703A2C931FD3004DB8FD /* FeatureFlagProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureFlagProvider.swift; sourceTree = "<group>"; };
 		1FBEC5A02C940DE300732A9C /* CDC_InterviewTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CDC_InterviewTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1FBEC5A22C940DE300732A9C /* CDC_InterviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CDC_InterviewTests.swift; sourceTree = "<group>"; };
-		4B1F48FB2CEDD3EC00B7119E /* SwiftUIListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUIListViewController.swift; sourceTree = "<group>"; };
 		4B31FB7C2CE5E79A0007EF72 /* fetchFailure.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = fetchFailure.json; sourceTree = "<group>"; };
 		4B9CB95A2CEB26F300279940 /* NumberFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberFormatter.swift; sourceTree = "<group>"; };
 		4EC23A152EE1BF1B00B85136 /* CryptoRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoRouter.swift; sourceTree = "<group>"; };
-		4EC23A172EE1BF8700B85136 /* CryptoDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoDetailViewModel.swift; sourceTree = "<group>"; };
-		4EC23A192EE1BFA200B85136 /* CryptoDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoDetailView.swift; sourceTree = "<group>"; };
+		4EC23A412EE1CA9C00B85136 /* CryptoDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoDetailViewModel.swift; sourceTree = "<group>"; };
+		4EC23A422EE1CA9C00B85136 /* ListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViewModel.swift; sourceTree = "<group>"; };
+		4EC23A432EE1CA9C00B85136 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
+		4EC23A582EE1CCCF00B85136 /* CryptoDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoDetailView.swift; sourceTree = "<group>"; };
+		4EC23A5A2EE1CCCF00B85136 /* CryptoListItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoListItemView.swift; sourceTree = "<group>"; };
+		4EC23A5B2EE1CCCF00B85136 /* CryptoListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoListView.swift; sourceTree = "<group>"; };
+		4EC23A5D2EE1CCCF00B85136 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -115,12 +135,13 @@
 		1F9670082C91A7E1004DB8FD /* CDC_Interview */ = {
 			isa = PBXGroup;
 			children = (
+				4EC23A5F2EE1CCCF00B85136 /* Views */,
+				4EC23A442EE1CA9C00B85136 /* ViewModels */,
 				4EC23A122EE1BE6F00B85136 /* Router */,
 				1F9670092C91A7E1004DB8FD /* AppDelegate.swift */,
 				1F96700B2C91A7E1004DB8FD /* SceneDelegate.swift */,
-				1F96702E2C92C084004DB8FD /* View */,
 				1F9670302C92C097004DB8FD /* Shared */,
-				1F96702F2C92C08F004DB8FD /* Entities */,
+				1F96702F2C92C08F004DB8FD /* Models */,
 				4B9CB9592CEB26EA00279940 /* Utilities */,
 				1F96700F2C91A7E1004DB8FD /* Main.storyboard */,
 				1F9670122C91A7E3004DB8FD /* Assets.xcassets */,
@@ -140,22 +161,12 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		1F96702E2C92C084004DB8FD /* View */ = {
-			isa = PBXGroup;
-			children = (
-				1F9670342C92C965004DB8FD /* SettingViewController.swift */,
-				4EC23A132EE1BE8B00B85136 /* DetailView */,
-				1F96703D2C939E4D004DB8FD /* ListView */,
-			);
-			path = View;
-			sourceTree = "<group>";
-		};
-		1F96702F2C92C08F004DB8FD /* Entities */ = {
+		1F96702F2C92C08F004DB8FD /* Models */ = {
 			isa = PBXGroup;
 			children = (
 				1F96701D2C91A806004DB8FD /* Model.swift */,
 			);
-			path = Entities;
+			path = Models;
 			sourceTree = "<group>";
 		};
 		1F9670302C92C097004DB8FD /* Shared */ = {
@@ -167,14 +178,6 @@
 				1F96703A2C931FD3004DB8FD /* FeatureFlagProvider.swift */,
 			);
 			path = Shared;
-			sourceTree = "<group>";
-		};
-		1F96703D2C939E4D004DB8FD /* ListView */ = {
-			isa = PBXGroup;
-			children = (
-				4B1F48FB2CEDD3EC00B7119E /* SwiftUIListViewController.swift */,
-			);
-			path = ListView;
 			sourceTree = "<group>";
 		};
 		1FBEC5A12C940DE300732A9C /* CDC_InterviewTests */ = {
@@ -201,13 +204,49 @@
 			path = Router;
 			sourceTree = "<group>";
 		};
-		4EC23A132EE1BE8B00B85136 /* DetailView */ = {
+		4EC23A442EE1CA9C00B85136 /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
-				4EC23A172EE1BF8700B85136 /* CryptoDetailViewModel.swift */,
-				4EC23A192EE1BFA200B85136 /* CryptoDetailView.swift */,
+				4EC23A412EE1CA9C00B85136 /* CryptoDetailViewModel.swift */,
+				4EC23A422EE1CA9C00B85136 /* ListViewModel.swift */,
+				4EC23A432EE1CA9C00B85136 /* SettingsViewModel.swift */,
 			);
-			path = DetailView;
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		4EC23A592EE1CCCF00B85136 /* CryptoDetail */ = {
+			isa = PBXGroup;
+			children = (
+				4EC23A582EE1CCCF00B85136 /* CryptoDetailView.swift */,
+			);
+			path = CryptoDetail;
+			sourceTree = "<group>";
+		};
+		4EC23A5C2EE1CCCF00B85136 /* CryptoList */ = {
+			isa = PBXGroup;
+			children = (
+				4EC23A5A2EE1CCCF00B85136 /* CryptoListItemView.swift */,
+				4EC23A5B2EE1CCCF00B85136 /* CryptoListView.swift */,
+			);
+			path = CryptoList;
+			sourceTree = "<group>";
+		};
+		4EC23A5E2EE1CCCF00B85136 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				4EC23A5D2EE1CCCF00B85136 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		4EC23A5F2EE1CCCF00B85136 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4EC23A592EE1CCCF00B85136 /* CryptoDetail */,
+				4EC23A5C2EE1CCCF00B85136 /* CryptoList */,
+				4EC23A5E2EE1CCCF00B85136 /* Settings */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -325,18 +364,21 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4EC23A452EE1CA9C00B85136 /* CryptoDetailViewModel.swift in Sources */,
+				4EC23A462EE1CA9C00B85136 /* ListViewModel.swift in Sources */,
+				4EC23A472EE1CA9C00B85136 /* SettingsViewModel.swift in Sources */,
 				1F9670332C92C0C3004DB8FD /* AllPriceUseCase.swift in Sources */,
 				4B9CB95B2CEB26F700279940 /* NumberFormatter.swift in Sources */,
-				4EC23A182EE1BF8700B85136 /* CryptoDetailViewModel.swift in Sources */,
 				1F96700A2C91A7E1004DB8FD /* AppDelegate.swift in Sources */,
-				4B1F48FC2CEDD3F200B7119E /* SwiftUIListViewController.swift in Sources */,
 				1F96700C2C91A7E1004DB8FD /* SceneDelegate.swift in Sources */,
 				1F96701E2C91A806004DB8FD /* Model.swift in Sources */,
-				4EC23A1A2EE1BFA200B85136 /* CryptoDetailView.swift in Sources */,
 				1F9670392C931DC1004DB8FD /* USDPriceUseCase.swift in Sources */,
 				1F96703B2C931FD3004DB8FD /* FeatureFlagProvider.swift in Sources */,
 				4EC23A162EE1BF1B00B85136 /* CryptoRouter.swift in Sources */,
-				1F9670352C92C966004DB8FD /* SettingViewController.swift in Sources */,
+				4EC23A602EE1CCCF00B85136 /* CryptoDetailView.swift in Sources */,
+				4EC23A612EE1CCCF00B85136 /* CryptoListItemView.swift in Sources */,
+				4EC23A622EE1CCCF00B85136 /* CryptoListView.swift in Sources */,
+				4EC23A632EE1CCCF00B85136 /* SettingsView.swift in Sources */,
 				1F96702D2C92C073004DB8FD /* Dependency.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -345,7 +387,21 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4EC23A642EE1CCCF00B85136 /* CryptoDetailView.swift in Sources */,
+				4EC23A712EE1D0D300B85136 /* NumberFormatter.swift in Sources */,
+				4EC23A652EE1CCCF00B85136 /* CryptoListItemView.swift in Sources */,
+				4EC23A692EE1CE8B00B85136 /* ListViewModel.swift in Sources */,
+				4EC23A6B2EE1CFC300B85136 /* FeatureFlagProvider.swift in Sources */,
+				4EC23A662EE1CCCF00B85136 /* CryptoListView.swift in Sources */,
+				4EC23A672EE1CCCF00B85136 /* SettingsView.swift in Sources */,
+				4EC23A6C2EE1CFC800B85136 /* Dependency.swift in Sources */,
+				4EC23A702EE1D0CD00B85136 /* Model.swift in Sources */,
 				1FBEC5A32C940DE300732A9C /* CDC_InterviewTests.swift in Sources */,
+				4EC23A6F2EE1D0C600B85136 /* AllPriceUseCase.swift in Sources */,
+				4EC23A6E2EE1D0C100B85136 /* USDPriceUseCase.swift in Sources */,
+				4EC23A6D2EE1D09B00B85136 /* CryptoRouter.swift in Sources */,
+				4EC23A6A2EE1CE9000B85136 /* CryptoDetailViewModel.swift in Sources */,
+				4EC23A682EE1CE8500B85136 /* SettingsViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
