@@ -1,5 +1,5 @@
 import SwiftUI
-import Combine
+import RxSwift
 
 struct CryptoListView: View {
     @StateObject private var viewModel = ListViewModel()
@@ -9,8 +9,8 @@ struct CryptoListView: View {
             VStack {
                 TextField("Search for a token", text: $viewModel.searchText)
                     .padding(8)
-                List(viewModel.displayItems) { priceItem in
-                    ItemView(usdPrice: priceItem)
+                List(viewModel.displayItems, id: \.id) { priceItem in
+                    ItemView(priceItem: priceItem)
                 }
             }
             .task {
@@ -22,35 +22,74 @@ struct CryptoListView: View {
 
 struct ItemView: View {
     private let formatter = CryptoFormatter.shared
-    let usdPrice: USDPrice.Price
+    let priceItem: any PriceItemViewModel
 
     var body: some View {
-        VStack(alignment: .leading) {
-            Text(usdPrice.name)
+        VStack(alignment: .leading, spacing: 4) {
+            Text(priceItem.name)
                 .font(.headline)
-            Text("Price: \(formatter.format(value: usdPrice.usd))")
+            Text(formattedPrice)
                 .font(.subheadline)
                 .foregroundColor(.secondary)
         }
+    }
+
+    private var formattedPrice: String {
+        let usdFormatted = formatter.format(value: priceItem.usdPrice, decimalPlaces: 2)
+
+        if let eur = priceItem.eurPrice {
+            let eurFormatted = formatter.format(value: eur, decimalPlaces: 2)
+            return "USD: \(usdFormatted) EUR: \(eurFormatted)"
+        }
+
+        return "Price: \(usdFormatted)"
     }
 }
 
 @MainActor
 class ListViewModel: ObservableObject {
     @Published var searchText: String = ""
-    @Published var displayItems: [USDPrice.Price] = []
+    @Published var displayItems: [any PriceItemViewModel] = []
 
+    private let disposeBag = DisposeBag()
     private let dependency: Dependency = .shared
-    private let useCase: USDPriceUseCase = .shared
+    private let usdUseCase: USDPriceUseCase
+    private let allPriceUseCase: AllPriceUseCase
     private let featureFlagProvider: FeatureFlagProvider
 
-    init() {
-        self.featureFlagProvider = dependency.resolve(FeatureFlagProvider.self)!
+    init(
+        usdUseCase: USDPriceUseCase? = nil,
+        allPriceUseCase: AllPriceUseCase? = nil,
+        featureFlagProvider: FeatureFlagProvider? = nil
+    ) {
+        self.usdUseCase = usdUseCase ?? dependency.resolve(USDPriceUseCase.self) ?? .shared
+        self.allPriceUseCase = allPriceUseCase ?? dependency.resolve(AllPriceUseCase.self) ?? .shared
+        self.featureFlagProvider = featureFlagProvider ?? dependency.resolve(FeatureFlagProvider.self)!
+
+        setupFeatureFlagObserver()
+    }
+
+    private func setupFeatureFlagObserver() {
+        featureFlagProvider.observeFlagValue(falg: .supportEUR)
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] _ in
+                Task {
+                    await self?.fetchItems()
+                }
+            })
+            .disposed(by: disposeBag)
     }
 
     func fetchItems() async {
-        let items = try? await useCase.fetchItemsAsync()
-        displayItems = items ?? []
+        let isEURSupported = featureFlagProvider.getValue(falg: .supportEUR)
+
+        if isEURSupported {
+            let items = try? await allPriceUseCase.fetchItemsAsync()
+            displayItems = items ?? []
+        } else {
+            let items = try? await usdUseCase.fetchItemsAsync()
+            displayItems = items ?? []
+        }
     }
 }
 
