@@ -1,5 +1,5 @@
 import SwiftUI
-import RxSwift
+import Combine
 
 struct CryptoListView: View {
     @StateObject private var viewModel = ListViewModel()
@@ -51,7 +51,7 @@ class ListViewModel: ObservableObject {
     @Published var searchText: String = ""
     @Published var displayItems: [any PriceItemViewModel] = []
 
-    private let disposeBag = DisposeBag()
+    private var cancellables = Set<AnyCancellable>()
     private let dependency: Dependency = .shared
     private let usdUseCase: USDPriceUseCase
     private let allPriceUseCase: AllPriceUseCase
@@ -70,18 +70,17 @@ class ListViewModel: ObservableObject {
     }
 
     private func setupFeatureFlagObserver() {
-        featureFlagProvider.observeFlagValue(falg: .supportEUR)
-            .observe(on: MainScheduler.instance)
-            .subscribe(onNext: { [weak self] _ in
-                Task {
+        featureFlagProvider.publisher(for: .supportEUR)
+            .sink { [weak self] _ in
+                Task { @MainActor in
                     await self?.fetchItems()
                 }
-            })
-            .disposed(by: disposeBag)
+            }
+            .store(in: &cancellables)
     }
 
     func fetchItems() async {
-        let isEURSupported = featureFlagProvider.getValue(falg: .supportEUR)
+        let isEURSupported = featureFlagProvider.getValue(flag: .supportEUR)
 
         if isEURSupported {
             let items = try? await allPriceUseCase.fetchItemsAsync()

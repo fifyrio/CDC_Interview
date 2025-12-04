@@ -1,32 +1,31 @@
 
 import Foundation
-import RxCocoa
-import RxSwift
+import Combine
 
 enum FeatureFlagType {
     case supportEUR
 }
 
-class FeatureFlagProvider {
-    let flagsRelay: BehaviorRelay<[FeatureFlagType: Bool]> = .init(
-        value: [
-            .supportEUR: false
-        ]
-    )
-    
-    func observeFlagValue(falg: FeatureFlagType) -> Observable<Bool> {
-        flagsRelay.map {
-            $0[falg] ?? false
-        }
+class FeatureFlagProvider: ObservableObject {
+    @Published private(set) var flags: [FeatureFlagType: Bool] = [
+        .supportEUR: false
+    ]
+
+    /// Returns a publisher that emits the value of a specific feature flag
+    func publisher(for flag: FeatureFlagType) -> AnyPublisher<Bool, Never> {
+        $flags
+            .map { $0[flag] ?? false }
+            .removeDuplicates()
+            .eraseToAnyPublisher()
     }
-    
-    func getValue(falg: FeatureFlagType) -> Bool {
-        flagsRelay.value[falg] ?? false
+
+    /// Gets the current value of a feature flag synchronously
+    func getValue(flag: FeatureFlagType) -> Bool {
+        flags[flag] ?? false
     }
-    
-    func update(falg: FeatureFlagType, newValue: Bool) {
-        var existing = flagsRelay.value
-        existing[falg] = newValue
-        flagsRelay.accept(existing)
+
+    /// Updates a feature flag value
+    func update(flag: FeatureFlagType, newValue: Bool) {
+        flags[flag] = newValue
     }
 }
