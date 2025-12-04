@@ -28,6 +28,9 @@
 		4B1F48FC2CEDD3F200B7119E /* SwiftUIListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1F48FB2CEDD3EC00B7119E /* SwiftUIListViewController.swift */; };
 		4B31FB7D2CE5E7A70007EF72 /* fetchFailure.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B31FB7C2CE5E79A0007EF72 /* fetchFailure.json */; };
 		4B9CB95B2CEB26F700279940 /* NumberFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9CB95A2CEB26F300279940 /* NumberFormatter.swift */; };
+		4EC23A162EE1BF1B00B85136 /* CryptoRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A152EE1BF1B00B85136 /* CryptoRouter.swift */; };
+		4EC23A182EE1BF8700B85136 /* CryptoDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A172EE1BF8700B85136 /* CryptoDetailViewModel.swift */; };
+		4EC23A1A2EE1BFA200B85136 /* CryptoDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC23A192EE1BFA200B85136 /* CryptoDetailView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,6 +65,9 @@
 		4B1F48FB2CEDD3EC00B7119E /* SwiftUIListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUIListViewController.swift; sourceTree = "<group>"; };
 		4B31FB7C2CE5E79A0007EF72 /* fetchFailure.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = fetchFailure.json; sourceTree = "<group>"; };
 		4B9CB95A2CEB26F300279940 /* NumberFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberFormatter.swift; sourceTree = "<group>"; };
+		4EC23A152EE1BF1B00B85136 /* CryptoRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoRouter.swift; sourceTree = "<group>"; };
+		4EC23A172EE1BF8700B85136 /* CryptoDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoDetailViewModel.swift; sourceTree = "<group>"; };
+		4EC23A192EE1BFA200B85136 /* CryptoDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoDetailView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -109,6 +115,7 @@
 		1F9670082C91A7E1004DB8FD /* CDC_Interview */ = {
 			isa = PBXGroup;
 			children = (
+				4EC23A122EE1BE6F00B85136 /* Router */,
 				1F9670092C91A7E1004DB8FD /* AppDelegate.swift */,
 				1F96700B2C91A7E1004DB8FD /* SceneDelegate.swift */,
 				1F96702E2C92C084004DB8FD /* View */,
@@ -136,8 +143,9 @@
 		1F96702E2C92C084004DB8FD /* View */ = {
 			isa = PBXGroup;
 			children = (
-				1F96703D2C939E4D004DB8FD /* ListView */,
 				1F9670342C92C965004DB8FD /* SettingViewController.swift */,
+				4EC23A132EE1BE8B00B85136 /* DetailView */,
+				1F96703D2C939E4D004DB8FD /* ListView */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -183,6 +191,23 @@
 				4B9CB95A2CEB26F300279940 /* NumberFormatter.swift */,
 			);
 			path = Utilities;
+			sourceTree = "<group>";
+		};
+		4EC23A122EE1BE6F00B85136 /* Router */ = {
+			isa = PBXGroup;
+			children = (
+				4EC23A152EE1BF1B00B85136 /* CryptoRouter.swift */,
+			);
+			path = Router;
+			sourceTree = "<group>";
+		};
+		4EC23A132EE1BE8B00B85136 /* DetailView */ = {
+			isa = PBXGroup;
+			children = (
+				4EC23A172EE1BF8700B85136 /* CryptoDetailViewModel.swift */,
+				4EC23A192EE1BFA200B85136 /* CryptoDetailView.swift */,
+			);
+			path = DetailView;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -302,12 +327,15 @@
 			files = (
 				1F9670332C92C0C3004DB8FD /* AllPriceUseCase.swift in Sources */,
 				4B9CB95B2CEB26F700279940 /* NumberFormatter.swift in Sources */,
+				4EC23A182EE1BF8700B85136 /* CryptoDetailViewModel.swift in Sources */,
 				1F96700A2C91A7E1004DB8FD /* AppDelegate.swift in Sources */,
 				4B1F48FC2CEDD3F200B7119E /* SwiftUIListViewController.swift in Sources */,
 				1F96700C2C91A7E1004DB8FD /* SceneDelegate.swift in Sources */,
 				1F96701E2C91A806004DB8FD /* Model.swift in Sources */,
+				4EC23A1A2EE1BFA200B85136 /* CryptoDetailView.swift in Sources */,
 				1F9670392C931DC1004DB8FD /* USDPriceUseCase.swift in Sources */,
 				1F96703B2C931FD3004DB8FD /* FeatureFlagProvider.swift in Sources */,
+				4EC23A162EE1BF1B00B85136 /* CryptoRouter.swift in Sources */,
 				1F9670352C92C966004DB8FD /* SettingViewController.swift in Sources */,
 				1F96702D2C92C073004DB8FD /* Dependency.swift in Sources */,
 			);

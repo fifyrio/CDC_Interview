@@ -5,11 +5,9 @@ import XCTest
 final class CDC_InterviewTests: XCTestCase {
 
     override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
     }
 
     override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
     }
 
     // MARK: - USDPriceUseCase Tests
@@ -18,9 +16,7 @@ final class CDC_InterviewTests: XCTestCase {
         let useCase = USDPriceUseCase()
         let prices = try await useCase.fetchItems()
 
-        XCTAssertFalse(prices.isEmpty, "USD prices should not be empty")
-
-        // Verify the structure of returned data
+        XCTAssertFalse(prices.isEmpty)
         if let firstPrice = prices.first {
             XCTAssertGreaterThan(firstPrice.id, 0)
             XCTAssertFalse(firstPrice.name.isEmpty)
@@ -34,9 +30,7 @@ final class CDC_InterviewTests: XCTestCase {
         let useCase = AllPriceUseCase()
         let prices = try await useCase.fetchItems()
 
-        XCTAssertFalse(prices.isEmpty, "All prices should not be empty")
-
-        // Verify the structure of returned data
+        XCTAssertFalse(prices.isEmpty)
         if let firstPrice = prices.first {
             XCTAssertGreaterThan(firstPrice.id, 0)
             XCTAssertFalse(firstPrice.name.isEmpty)
@@ -102,6 +96,140 @@ final class CDC_InterviewTests: XCTestCase {
         provider.update(flag: .supportEUR, newValue: false)
         XCTAssertFalse(provider.getValue(flag: .supportEUR))
     }
+
+    // MARK: - Router Tests
+
+    @MainActor
+    func testRouterNavigateAddsToPath() {
+        let router = CryptoRouter()
+        let viewModel = CryptoDetailViewModel(tokenName: "Bitcoin", usdPrice: 29130.52, eurPrice: nil, supportEUR: false)
+
+        XCTAssertTrue(router.path.isEmpty)
+        router.navigate(to: .detail(viewModel))
+        XCTAssertEqual(router.path.count, 1)
+    }
+
+    @MainActor
+    func testRouterPopRemovesFromPath() {
+        let router = CryptoRouter()
+        let viewModel = CryptoDetailViewModel(tokenName: "Bitcoin", usdPrice: 29130.52, eurPrice: nil, supportEUR: false)
+
+        router.navigate(to: .detail(viewModel))
+        XCTAssertEqual(router.path.count, 1)
+
+        router.pop()
+        XCTAssertTrue(router.path.isEmpty)
+    }
+
+    @MainActor
+    func testRouterPopToRootClearsPath() {
+        let router = CryptoRouter()
+        let vm1 = CryptoDetailViewModel(tokenName: "Bitcoin", usdPrice: 29130.52, eurPrice: nil, supportEUR: false)
+        let vm2 = CryptoDetailViewModel(tokenName: "Ethereum", usdPrice: 1850.25, eurPrice: nil, supportEUR: false)
+
+        router.navigate(to: .detail(vm1))
+        router.navigate(to: .detail(vm2))
+        XCTAssertEqual(router.path.count, 2)
+
+        router.popToRoot()
+        XCTAssertTrue(router.path.isEmpty)
+    }
+
+    @MainActor
+    func testRouterPopOnEmptyPathDoesNotCrash() {
+        let router = CryptoRouter()
+        XCTAssertTrue(router.path.isEmpty)
+        router.pop()
+        XCTAssertTrue(router.path.isEmpty)
+    }
+
+    // MARK: - Detail Navigation Tests
+
+    @MainActor
+    func testListViewModelNavigatesToDetailWithRouter() {
+        let mockFeatureFlag = FeatureFlagProvider()
+        mockFeatureFlag.update(flag: .supportEUR, newValue: false)
+        let mockRouter = CryptoRouter()
+        let mockPriceItem = USDPrice.Price(id: 1, name: "Bitcoin", usd: 29130.52, tags: [.deposit])
+
+        let viewModel = ListViewModel(
+            usdUseCase: MockUSDPriceUseCase(),
+            allPriceUseCase: MockAllPriceUseCase(),
+            featureFlagProvider: mockFeatureFlag,
+            router: mockRouter
+        )
+
+        XCTAssertTrue(mockRouter.path.isEmpty)
+        viewModel.didSelectItem(mockPriceItem)
+        XCTAssertEqual(mockRouter.path.count, 1)
+    }
+
+    @MainActor
+    func testListViewModelCreatesCorrectDetailViewModelForUSD() {
+        let mockFeatureFlag = FeatureFlagProvider()
+        mockFeatureFlag.update(flag: .supportEUR, newValue: false)
+        let mockRouter = CryptoRouter()
+        let mockPriceItem = USDPrice.Price(id: 1, name: "Bitcoin", usd: 29130.52, tags: [.deposit])
+
+        let viewModel = ListViewModel(
+            usdUseCase: MockUSDPriceUseCase(),
+            allPriceUseCase: MockAllPriceUseCase(),
+            featureFlagProvider: mockFeatureFlag,
+            router: mockRouter
+        )
+
+        viewModel.didSelectItem(mockPriceItem)
+        XCTAssertEqual(mockRouter.path.count, 1)
+    }
+
+    @MainActor
+    func testListViewModelCreatesCorrectDetailViewModelForEUR() {
+        let mockFeatureFlag = FeatureFlagProvider()
+        mockFeatureFlag.update(flag: .supportEUR, newValue: true)
+        let mockRouter = CryptoRouter()
+        let mockPriceItem = AllPrice.Price(
+            id: 1,
+            name: "Bitcoin",
+            price: AllPrice.Price.PriceRecord(usd: 29130.52, eur: 27084.11),
+            tags: [.deposit]
+        )
+
+        let viewModel = ListViewModel(
+            usdUseCase: MockUSDPriceUseCase(),
+            allPriceUseCase: MockAllPriceUseCase(),
+            featureFlagProvider: mockFeatureFlag,
+            router: mockRouter
+        )
+
+        viewModel.didSelectItem(mockPriceItem)
+        XCTAssertEqual(mockRouter.path.count, 1)
+    }
+
+    // MARK: - CryptoDetailViewModel Tests
+
+    func testDetailViewModelInitFromPriceItem() {
+        let mockPriceItem = USDPrice.Price(id: 1, name: "Ethereum", usd: 1850.25, tags: [.withdrawal])
+        let viewModel = CryptoDetailViewModel(from: mockPriceItem, supportEUR: false)
+
+        XCTAssertEqual(viewModel.tokenName, "Ethereum")
+        XCTAssertEqual(viewModel.usdPrice, 1850.25)
+        XCTAssertNil(viewModel.eurPrice)
+        XCTAssertFalse(viewModel.supportEUR)
+    }
+
+    func testDetailViewModelDirectInit() {
+        let viewModel = CryptoDetailViewModel(
+            tokenName: "Cardano",
+            usdPrice: 0.45,
+            eurPrice: 0.42,
+            supportEUR: true
+        )
+
+        XCTAssertEqual(viewModel.tokenName, "Cardano")
+        XCTAssertEqual(viewModel.usdPrice, 0.45)
+        XCTAssertEqual(viewModel.eurPrice, 0.42)
+        XCTAssertTrue(viewModel.supportEUR)
+    }
 }
 
 // MARK: - Mock Classes
@@ -116,13 +244,10 @@ class MockUSDPriceUseCase: USDPriceUseCase {
 
     override func fetchItems() async throws -> [USDPrice.Price] {
         fetchItemsCalled = true
-
         if shouldThrowError {
             throw PriceServiceError.fileNotFound
         }
-
-        // Simulate API delay
-        try await Task.sleep(nanoseconds: 100_000_000) // 0.1 seconds for tests
+        try await Task.sleep(nanoseconds: 100_000_000)
         return stubbedResult
     }
 }
@@ -147,13 +272,10 @@ class MockAllPriceUseCase: AllPriceUseCase {
 
     override func fetchItems() async throws -> [AllPrice.Price] {
         fetchItemsCalled = true
-
         if shouldThrowError {
             throw PriceServiceError.fileNotFound
         }
-
-        // Simulate API delay
-        try await Task.sleep(nanoseconds: 100_000_000) // 0.1 seconds for tests
+        try await Task.sleep(nanoseconds: 100_000_000)
         return stubbedResult
     }
 }

@@ -1,22 +1,41 @@
 import SwiftUI
 import Combine
 
+
+// MARK: - List View
+
 struct CryptoListView: View {
-    @StateObject private var viewModel = ListViewModel()
+    @StateObject private var viewModel: ListViewModel
+    @StateObject private var router: CryptoRouter
+
+    init(viewModel: ListViewModel? = nil, router: CryptoRouter? = nil) {
+        let dependency = Dependency.shared
+        _viewModel = StateObject(wrappedValue: viewModel ?? ListViewModel())
+        _router = StateObject(wrappedValue: router ?? dependency.resolve(CryptoRouter.self) ?? CryptoRouter())
+    }
 
     var body: some View {
-        NavigationView {
+        NavigationStack(path: $router.path) {
             VStack {
                 TextField("Search for a token", text: $viewModel.searchText)
                     .padding(8)
                 List(viewModel.displayItems, id: \.id) { priceItem in
-                    ItemView(priceItem: priceItem)
+                    Button {
+                        viewModel.didSelectItem(priceItem)
+                    } label: {
+                        ItemView(priceItem: priceItem)
+                    }
+                    .buttonStyle(.plain)
                 }
+            }
+            .navigationDestination(for: CryptoRoute.self) { route in
+                router.destination(for: route)
             }
             .task {
                 await viewModel.fetchItems()
             }
         }
+        .environmentObject(router)
     }
 }
 
@@ -56,15 +75,18 @@ class ListViewModel: ObservableObject {
     private let usdUseCase: USDPriceUseCase
     private let allPriceUseCase: AllPriceUseCase
     private let featureFlagProvider: FeatureFlagProvider
+    private let router: CryptoRouter
 
     init(
         usdUseCase: USDPriceUseCase? = nil,
         allPriceUseCase: AllPriceUseCase? = nil,
-        featureFlagProvider: FeatureFlagProvider? = nil
+        featureFlagProvider: FeatureFlagProvider? = nil,
+        router: CryptoRouter? = nil
     ) {
         self.usdUseCase = usdUseCase ?? dependency.resolve(USDPriceUseCase.self) ?? .shared
         self.allPriceUseCase = allPriceUseCase ?? dependency.resolve(AllPriceUseCase.self) ?? .shared
         self.featureFlagProvider = featureFlagProvider ?? dependency.resolve(FeatureFlagProvider.self)!
+        self.router = router ?? dependency.resolve(CryptoRouter.self) ?? CryptoRouter()
 
         setupFeatureFlagObserver()
     }
@@ -89,6 +111,16 @@ class ListViewModel: ObservableObject {
             let items = try? await usdUseCase.fetchItems()
             displayItems = items ?? []
         }
+    }
+
+    func didSelectItem(_ item: any PriceItemViewModel) {
+        let detailViewModel = createDetailViewModel(for: item)
+        router.navigate(to: .detail(detailViewModel))
+    }
+
+    private func createDetailViewModel(for item: any PriceItemViewModel) -> CryptoDetailViewModel {
+        let supportEUR = featureFlagProvider.getValue(flag: .supportEUR)
+        return CryptoDetailViewModel(from: item, supportEUR: supportEUR)
     }
 }
 

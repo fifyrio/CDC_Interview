@@ -4,20 +4,22 @@ import UIKit
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
-        
         Dependency.shared.register(USDPriceUseCase.self) { resolver in
             return USDPriceUseCase()
         }
-        
+
         Dependency.shared.register(AllPriceUseCase.self) { resolver in
             return AllPriceUseCase()
         }
-        
+
         Dependency.shared.register(FeatureFlagProvider.self) { resolver in
             return FeatureFlagProvider()
         }
-        
+
+        Dependency.shared.register(CryptoRouter.self) { resolver in
+            return CryptoRouter()
+        }
+
         return true
     }
 
