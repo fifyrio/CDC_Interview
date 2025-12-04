@@ -205,6 +205,116 @@ final class CDC_InterviewTests: XCTestCase {
         XCTAssertEqual(mockRouter.path.count, 1)
     }
 
+    // MARK: - Search Functionality Tests
+
+    @MainActor
+    func testSearchFiltersByTokenName() async {
+        let mockFeatureFlag = FeatureFlagProvider()
+        mockFeatureFlag.update(flag: .supportEUR, newValue: false)
+
+        let viewModel = ListViewModel(
+            usdUseCase: MockUSDPriceUseCase(),
+            allPriceUseCase: MockAllPriceUseCase(),
+            featureFlagProvider: mockFeatureFlag,
+            router: CryptoRouter()
+        )
+
+        await viewModel.fetchItems()
+        XCTAssertEqual(viewModel.displayItems.count, 2)
+
+        viewModel.searchText = "Bitcoin"
+        try? await Task.sleep(nanoseconds: 400_000_000)
+
+        XCTAssertEqual(viewModel.displayItems.count, 1)
+        XCTAssertEqual(viewModel.displayItems.first?.name, "Bitcoin")
+    }
+
+    @MainActor
+    func testSearchIsCaseInsensitive() async {
+        let mockFeatureFlag = FeatureFlagProvider()
+        mockFeatureFlag.update(flag: .supportEUR, newValue: false)
+
+        let viewModel = ListViewModel(
+            usdUseCase: MockUSDPriceUseCase(),
+            allPriceUseCase: MockAllPriceUseCase(),
+            featureFlagProvider: mockFeatureFlag,
+            router: CryptoRouter()
+        )
+
+        await viewModel.fetchItems()
+
+        viewModel.searchText = "bitcoin"
+        try? await Task.sleep(nanoseconds: 400_000_000)
+
+        XCTAssertEqual(viewModel.displayItems.count, 1)
+        XCTAssertEqual(viewModel.displayItems.first?.name, "Bitcoin")
+    }
+
+    @MainActor
+    func testSearchWithPartialMatch() async {
+        let mockFeatureFlag = FeatureFlagProvider()
+        mockFeatureFlag.update(flag: .supportEUR, newValue: false)
+
+        let viewModel = ListViewModel(
+            usdUseCase: MockUSDPriceUseCase(),
+            allPriceUseCase: MockAllPriceUseCase(),
+            featureFlagProvider: mockFeatureFlag,
+            router: CryptoRouter()
+        )
+
+        await viewModel.fetchItems()
+
+        viewModel.searchText = "ther"
+        try? await Task.sleep(nanoseconds: 400_000_000)
+
+        XCTAssertEqual(viewModel.displayItems.count, 1)
+        XCTAssertEqual(viewModel.displayItems.first?.name, "Ethereum")
+    }
+
+    @MainActor
+    func testSearchReturnsEmptyForNoMatch() async {
+        let mockFeatureFlag = FeatureFlagProvider()
+        mockFeatureFlag.update(flag: .supportEUR, newValue: false)
+
+        let viewModel = ListViewModel(
+            usdUseCase: MockUSDPriceUseCase(),
+            allPriceUseCase: MockAllPriceUseCase(),
+            featureFlagProvider: mockFeatureFlag,
+            router: CryptoRouter()
+        )
+
+        await viewModel.fetchItems()
+
+        viewModel.searchText = "Dogecoin"
+        try? await Task.sleep(nanoseconds: 400_000_000)
+
+        XCTAssertEqual(viewModel.displayItems.count, 0)
+    }
+
+    @MainActor
+    func testClearSearchShowsAllItems() async {
+        let mockFeatureFlag = FeatureFlagProvider()
+        mockFeatureFlag.update(flag: .supportEUR, newValue: false)
+
+        let viewModel = ListViewModel(
+            usdUseCase: MockUSDPriceUseCase(),
+            allPriceUseCase: MockAllPriceUseCase(),
+            featureFlagProvider: mockFeatureFlag,
+            router: CryptoRouter()
+        )
+
+        await viewModel.fetchItems()
+        XCTAssertEqual(viewModel.displayItems.count, 2)
+
+        viewModel.searchText = "Bitcoin"
+        try? await Task.sleep(nanoseconds: 400_000_000)
+        XCTAssertEqual(viewModel.displayItems.count, 1)
+
+        viewModel.searchText = ""
+        try? await Task.sleep(nanoseconds: 400_000_000)
+        XCTAssertEqual(viewModel.displayItems.count, 2)
+    }
+
     // MARK: - CryptoDetailViewModel Tests
 
     func testDetailViewModelInitFromPriceItem() {

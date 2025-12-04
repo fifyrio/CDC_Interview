@@ -70,6 +70,7 @@ class ListViewModel: ObservableObject {
     @Published var searchText: String = ""
     @Published var displayItems: [any PriceItemViewModel] = []
 
+    private var allItems: [any PriceItemViewModel] = []
     private var cancellables = Set<AnyCancellable>()
     private let dependency: Dependency = .shared
     private let usdUseCase: USDPriceUseCase
@@ -89,6 +90,7 @@ class ListViewModel: ObservableObject {
         self.router = router ?? dependency.resolve(CryptoRouter.self) ?? CryptoRouter()
 
         setupFeatureFlagObserver()
+        setupSearchObserver()
     }
 
     private func setupFeatureFlagObserver() {
@@ -101,15 +103,37 @@ class ListViewModel: ObservableObject {
             .store(in: &cancellables)
     }
 
+    private func setupSearchObserver() {
+        $searchText
+            .debounce(for: .milliseconds(300), scheduler: DispatchQueue.main)
+            .sink { [weak self] query in
+                self?.filterItems(with: query)
+            }
+            .store(in: &cancellables)
+    }
+
     func fetchItems() async {
         let isEURSupported = featureFlagProvider.getValue(flag: .supportEUR)
 
         if isEURSupported {
             let items = try? await allPriceUseCase.fetchItems()
-            displayItems = items ?? []
+            allItems = items ?? []
         } else {
             let items = try? await usdUseCase.fetchItems()
-            displayItems = items ?? []
+            allItems = items ?? []
+        }
+
+        filterItems(with: searchText)
+    }
+
+    private func filterItems(with query: String) {
+        guard !query.isEmpty else {
+            displayItems = allItems
+            return
+        }
+
+        displayItems = allItems.filter { item in
+            item.name.localizedCaseInsensitiveContains(query)
         }
     }
 
