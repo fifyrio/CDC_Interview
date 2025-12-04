@@ -1,44 +1,28 @@
 
 import Foundation
-import RxSwift
-import RxCocoa
+
+enum PriceServiceError: Error {
+    case fileNotFound
+    case decodingFailed(Error)
+}
 
 class USDPriceUseCase {
     static var shared: USDPriceUseCase = .init()
-
-    private let disposeBag = DisposeBag()
     
-    func fetchItems() -> Observable<[USDPrice.Price]> {
-        let itemsObservable = Observable<[USDPrice.Price]>.create { observer in
-            DispatchQueue.global()
-                .asyncAfter(deadline: .now() + 2) { // Note: add 2 seconds to simulate API response time
-                let path = Bundle.main.path(forResource: "usdPrices", ofType: "json")!
-                guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)) else {
-                    observer.onError(NSError(domain: "File Error", code: 404, userInfo: nil))
-                    observer.onCompleted()
-                    return
-                }
-                
-                do {
-                    let items = try JSONDecoder().decode(USDPrice.self, from: data)
-                    DispatchQueue.main.async {
-                        observer.onNext(items.data)
-                        observer.onCompleted()
-                    }
-                } catch {
-                    DispatchQueue.main.async {
-                        observer.onError(NSError(domain: "Decoding Error: \(error)", code: 0, userInfo: nil))
-                        observer.onCompleted()
-                    }
-                }
-            }
-            return Disposables.create()
-        }
-        
-        return itemsObservable
-    }
+    func fetchItems() async throws -> [USDPrice.Price] {
+        // Simulate API response
+        try await Task.sleep(nanoseconds: 2_000_000_000)
 
-    func fetchItemsAsync() async throws -> [USDPrice.Price] {
-        try await fetchItems().take(1).asSingle().value
+        guard let path = Bundle.main.path(forResource: "usdPrices", ofType: "json"),
+              let data = try? Data(contentsOf: URL(fileURLWithPath: path)) else {
+            throw PriceServiceError.fileNotFound
+        }
+
+        do {
+            let response = try JSONDecoder().decode(USDPrice.self, from: data)
+            return response.data
+        } catch {
+            throw PriceServiceError.decodingFailed(error)
+        }
     }
 }

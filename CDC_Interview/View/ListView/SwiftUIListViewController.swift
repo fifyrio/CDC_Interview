@@ -83,10 +83,10 @@ class ListViewModel: ObservableObject {
         let isEURSupported = featureFlagProvider.getValue(flag: .supportEUR)
 
         if isEURSupported {
-            let items = try? await allPriceUseCase.fetchItemsAsync()
+            let items = try? await allPriceUseCase.fetchItems()
             displayItems = items ?? []
         } else {
-            let items = try? await usdUseCase.fetchItemsAsync()
+            let items = try? await usdUseCase.fetchItems()
             displayItems = items ?? []
         }
     }
